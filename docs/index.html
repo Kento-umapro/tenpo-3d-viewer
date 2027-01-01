@@ -4,11 +4,11 @@
 <script>
 const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),m=document.getElementById('m');
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();m.textContent='開いています…';
- let d;try{d=await(await fetch('data.bin?v=atbl8JmekBaMYM')).arrayBuffer()}catch{m.textContent='読み込めませんでした。通信を確かめてください。';return}
+ let d;try{d=await(await fetch('data.bin?v=pINx5dejOB7Ud1xP')).arrayBuffer()}catch{m.textContent='読み込めませんでした。通信を確かめてください。';return}
  try{const a=new TextEncoder().encode(document.getElementById('p').value.normalize('NFKC').trim().toLowerCase());
  const k0=await crypto.subtle.importKey('raw',a,'PBKDF2',false,['deriveKey']);
- const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u('Zxy27co4MyI+ejEmUWLjoA=='),iterations:600000},k0,{name:'AES-GCM',length:256},false,['decrypt']);
- const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:u('at+bl/8JmekBaMYM')},k,d);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u('1sGpOxsIfBqS+uHITu7NGg=='),iterations:600000},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:u('pINx5dejOB7Ud1xP')},k,d);
  const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  document.open();document.write(h);document.close()}catch{m.textContent='合言葉がちがいます。'}};
 </script></body></html>
