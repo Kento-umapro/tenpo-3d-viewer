@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>3Dビューア</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#211c18;color:#f4ece0;font-family:"Hiragino Sans","Yu Gothic",sans-serif}form{width:min(340px,88vw);text-align:center}h1{font-size:19px;margin:0 0 22px}input,button{width:100%;font:inherit;font-size:17px;padding:13px;border-radius:8px;border:1px solid #6b5d50}input{background:#fff;color:#222;text-align:center}button{margin-top:12px;background:#b5793c;color:#fff;border:0;font-weight:700}p{min-height:1.6em;font-size:14px;color:#ffc9a3}</style></head>
+<body><form id="f"><h1>合言葉を入れてください</h1><input id="p" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" aria-label="合言葉"><button>開く</button><p id="m" role="status"></p></form>
+<script>
+const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),m=document.getElementById('m');
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();m.textContent='開いています…';
+ let d;try{d=await(await fetch('data.bin')).arrayBuffer()}catch{m.textContent='読み込めませんでした。通信を確かめてください。';return}
+ try{const a=new TextEncoder().encode(document.getElementById('p').value.normalize('NFKC').trim().toLowerCase());
+ const k0=await crypto.subtle.importKey('raw',a,'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u('TmCxl5sxXAox8hfXr2rxMA=='),iterations:600000},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:u('eGrBxc1mhwDRtvyu')},k,d);
+ const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ document.open();document.write(h);document.close()}catch{m.textContent='合言葉がちがいます。'}};
+</script></body></html>
